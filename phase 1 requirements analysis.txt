@@ -85,6 +85,34 @@ html pages
 			are you sure you want to delete ${task}
 			confirm button
 			
+	main/viewTasks page
+		taskTable card
+			organization options (radio)
+				name
+				date added
+				completed
+			filter options(dropdown)
+				all
+				completed
+				not completed
+			taskDetail button
+				click on task
+			create new task button
+		taskCard
+			name
+			description
+			completed toggle
+			delete button
+		createNewTask card
+			name form
+			description form
+			create button
+			cancel button
+			NOTE: dateTime will be inserted by the backend
+		areYouSure card
+			are you sure you want to delete ${task}
+			confirm button
+			
 	taskDetail page
 		taskDetails card
 			task name
@@ -106,5 +134,12 @@ html pages
 			description
 			completed
 			delete button
+		create new subtask form
+			name form
+			description form
+			submit button
+			cancel button
+			NOTE: dateTime will be created by the backend
+			NOTE: toDoid will be determined by the backend	
 
 			
