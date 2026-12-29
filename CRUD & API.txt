@@ -26,3 +26,24 @@ API
 	createSubDos(subDo)		post /api/subDo
 	updateSubDos(subDo)		Put  /api/subDo
 	deleteToDo(subDo)		del  /api/toDo
+
+REST API (some ideas)
+Auth
+create user: POST /api/users/register
+login: POST /api/users/login
+logout: POST /api/users/logout
+
+Todos
+get all todos: GET /api/todos
+create todo: POST /api/todos
+get specific todo: GET /api/todos/{id}
+update todo (replace): PUT /api/todos/{id}
+update todo (mark active/completed): PATCH /api/todos/{id}
+delete todo: DELETE /api/todos/{id}
+
+Subtodos
+get all subtodos: GET /api/todos/{id}/subtodos
+create subtodo: POST /api/todos/{id}/subtodos/{sid}
+get specific subtodo: GET /api/todos/{id}/subtodos/{sid}
+update subtodo: PUT /api/todos/{id}/subtodos/{sid}
+delete subtodo: DELETE /api/todos/{id}/subtodos/{sid}
