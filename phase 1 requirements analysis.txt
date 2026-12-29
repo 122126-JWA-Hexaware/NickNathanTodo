@@ -39,11 +39,13 @@ DataBase
 		id		    int		PK
 		userId		int		FK(user)
 		description varchar required
+		dateCreated dateTime required  
 		completed	bool
 	subDos
 		id		    int		PK
 		toDoId		int		FK(toDo)
 		description	varchar	required
+		dateCreated dateTime required
 		completed	bool
 html pages
 
