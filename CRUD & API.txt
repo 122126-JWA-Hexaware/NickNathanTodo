@@ -1,0 +1,7 @@
+CRUD & API
+
+CRUD
+	user	     findUserByUserName(string userName)
+	bool	     LogInUser(int username, String password)
+	List<toDo>   findToDoByUserId(int id)
+	List<subDos> findSubDosByToDoId(int id)
