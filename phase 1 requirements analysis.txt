@@ -29,6 +29,16 @@ tasks
 
 
 
-DataBase
+DataBase 
+ tables
+	user
+		id		int		PK
+		username	varchar		unique,required		
+		password	varchar		min(8),required
+	toDos
+		id		int		PK
+		description     varchar		required
+		completed	bool
+	subDos
 
 			
