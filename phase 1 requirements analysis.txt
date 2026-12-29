@@ -32,13 +32,18 @@ tasks
 DataBase 
  tables
 	user
-		id		int		PK
+		id		    int			PK
 		username	varchar		unique,required		
 		password	varchar		min(8),required
 	toDos
-		id		int		PK
-		description     varchar		required
+		id		    int		PK
+		userId		int		FK(user)
+		description varchar required
 		completed	bool
 	subDos
+		id		    int		PK
+		toDoId		int		FK(toDo)
+		description	varchar	required
+		completed	bool
 
 			
