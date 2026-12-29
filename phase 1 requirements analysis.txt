@@ -1,0 +1,34 @@
+phase 1: requirements analysis
+
+-data structures
+	database
+
+-api communication
+	database
+	backend
+	front-end 
+-success 
+	
+
+
+tasks
+	accounts
+		create
+		login
+		authentication
+	task management
+		create task
+		delete
+		view task
+		edit task
+		sub-task
+			create
+			edit
+			delete
+			view 
+
+
+
+DataBase
+
+			
