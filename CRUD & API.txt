@@ -4,4 +4,25 @@ CRUD
 	user	     findUserByUserName(string userName)
 	bool	     LogInUser(int username, String password)
 	List<toDo>   findToDoByUserId(int id)
-	List<subDos> findSubDosByToDoId(int id)
+	List<subDos> findSubDosByToDoId(int id) 
+
+API
+
+ services
+	
+
+ controller
+
+	findUser(username)		get  /api/users/{userId}
+	authUser(user)			get  /api/user/auth/{userId}
+	createUser(user)		put  /api/user
+
+	findAllToDos(user)		get  /api/toDo
+	createToDo(toDo)		Post /api/toDo
+	updateToDo(toDo)		Put /api/toDo
+	deleteToDo(toDo)		del /api/toDo
+
+	findAllSubDos(subDo)		get  /api/subDo
+	createSubDos(subDo)		post /api/subDo
+	updateSubDos(subDo)		Put  /api/subDo
+	deleteToDo(subDo)		del  /api/toDo
