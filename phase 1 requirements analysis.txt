@@ -38,12 +38,14 @@ DataBase
 	toDos
 		id		    int		PK
 		userId		int		FK(user)
+		name		varchar required
 		description varchar required
 		dateCreated dateTime required  
 		completed	bool
 	subDos
 		id		    int		PK
 		toDoId		int		FK(toDo)
+		name		varchar required
 		description	varchar	required
 		dateCreated dateTime required
 		completed	bool
