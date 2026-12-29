@@ -63,7 +63,22 @@ html pages
 			confirm password form
 			create account button
 			
-	main/viewTasks page
+		main/viewTasks page
+		taskTable card
+			filter options (radio)
+				date added
+				completed
+			taskDetail button
+				click on task
+			create new task button
+		taskCard
+			name
+			description
+			completed toggle
+			delete button
+		areYouSure card
+			are you sure you want to delete ${task}
+			confirm button
 	taskDetail page
 
 			
