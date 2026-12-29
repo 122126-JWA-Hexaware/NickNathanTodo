@@ -45,5 +45,21 @@ DataBase
 		toDoId		int		FK(toDo)
 		description	varchar	required
 		completed	bool
+html pages
+
+	login page
+		login cards
+			username form
+			password form
+			login button
+			signUp button
+		create account cards
+			enter username form
+			enter password form
+			confirm password form
+			create account button
+			
+	main/viewTasks page
+	taskDetail page
 
 			
