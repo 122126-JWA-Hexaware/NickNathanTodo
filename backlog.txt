@@ -1,0 +1,12 @@
+Backlog:
+
+- Registering an account (basic auth)
+- Implementing proper authentication (JWTs, guards, etc.)
+- Creating & displaying todos
+- Editing todos
+- Deleting todos
+- Toggling completion of todos
+- Creating & displaying subtasks
+- Editing subtasks
+- Deleting subtasks
+- Toggling completion of subtasks
