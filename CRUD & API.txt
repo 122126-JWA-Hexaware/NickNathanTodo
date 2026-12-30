@@ -6,15 +6,35 @@ CRUD
 	List<toDo>   findToDoByUserId(int id)
 	List<subDos> findSubDosByToDoId(int id) 
 
+---------------------------------------------------------------------------------------------------
 API
 
  services
-	
+	jwt
+	users
+		User findUser(User)
+		???  authUser(User)
+		User createUser(User)
+		User editUser(User)	??
+		void deleteUser(User)	??
+		
+		
+	toDos
+		list<ToDo> findUsers(user)
+		ToDo       createToDo(ToDo)
+		ToDo       editToDo(ToDo)
+		void       deleteToDo(ToDo)
+	subDos
+		list<SubDo> findSubDos(ToDo)
+		SubDo       createSubDo(SubDo)
+		SubDo       editSubDo(SubDo)
+		void        deleteSubDo(SubDo)
+---------------------------------------------------------------------------------------------------
 
  controller
 
 	findUser(username)		get  /api/users/{userId}
-	authUser(user)			get  /api/user/auth/{userId}
+	login(user)			get  /api/auth/login
 	createUser(user)		put  /api/user
 
 	findAllToDos(user)		get  /api/toDo
@@ -26,6 +46,8 @@ API
 	createSubDos(subDo)		post /api/subDo
 	updateSubDos(subDo)		Put  /api/subDo
 	deleteToDo(subDo)		del  /api/toDo
+
+----------------------------------------------------------------------------------------------------
 
 REST API (some ideas)
 Auth
