@@ -1,0 +1,177 @@
+frontEnd
+
+html pages
+	login
+		components
+			login card
+
+	viewTasks
+	taskDetails
+html pages
+
+	login page
+		login card
+			username form
+			password form
+			login button
+			signUp button
+	
+			typescript
+				login Listener
+					auths user
+					go to viewTasks page on success
+					display fail on fail
+				signUp Listener
+					shows create account card
+					hides login card
+
+		create account cards
+			enter username form
+			enter password form
+			confirm password form
+			create account button
+			cancel button
+
+			typescript
+
+				create account listener 
+					attempts to create account
+						moves to viewTasks page on success
+						display fail on fail
+	
+				cancel button listener 
+					shows login card
+					hides create account card
+--------------------------------------------------------------------------------------------------------------------		
+	viewTasks page
+		taskTable card
+			organization options (radio)
+				name
+				date added
+				completed
+			filter options(dropdown)
+				all
+				completed
+				not completed
+			
+			create new task button
+			
+			typescript
+				organization Listener
+					reloads and organizes list upon selection of new option
+				filter options Listener
+					reloads and filters list upon selection of new option
+					grays out invalid organization options
+				create new task listener
+					loads createNewTask card
+		taskCard
+			name
+			description
+			task detail button
+			completed toggle
+			delete button
+
+			typescript
+				taskDetail button listener
+					goes blue on hover(css)
+					brings user to taskDetail page
+				completed toggle listener
+					sets task to completed or not completed
+				delete button listener
+					shows areYouSure card
+
+		createNewTask card
+			name form
+			description form
+			create button
+			cancel button
+			
+			typescript
+				create Listener
+					attempts to create new task
+						hides createNewTask card on success 
+						shows fail on fail
+				cancel Listener
+					hides createNewTask card
+			
+				
+		areYouSure card
+			are you sure you want to delete ${task}
+			yes button
+			no button
+		typescript
+			yes listener
+				attempts to delete task and all subTasks
+				hides are you sure card
+			no listener
+				hides are you sure card
+ ----------------------------------------------------------------------------------------------------------------------------------------
+	taskDetail page
+		taskDetails card
+			task name
+			task description
+			date created
+			completed or not
+			edit button
+			save button(hidden)
+			cancel button(hidden)
+
+			typescript
+				edit button listener 
+					sets name and description form to typable
+					shows save and hidden button
+					hides edit button
+				save button listener
+					saves edit changes
+					hides save and cancel button
+					shows edit button
+				cancel button listener
+					cancels all changes
+					hides save and cancel button 
+					shows edit button
+		subtask list
+			organization options (radio)
+				date added
+				complete toggle
+				name
+
+			filter options(dropdown
+				all
+				completed
+				not completed
+			create new subtask button
+
+			typescript
+				organization options listener
+					reloads and organizes subTasks on click
+				filter listener
+					reloads and filters subTasks on click
+					grays out invalid organization options
+				create new subtask button
+					shows create new subtask card
+				
+		subtask card
+			name
+			description
+			completed
+			delete button
+			
+			typescript
+				delete button listner
+					shows are you sure card
+		are you sure card
+			yes button 
+			no button
+		
+			typescript
+				yes button listener 
+					deletes subtask
+					hides are you sure card
+				no button
+					hides are you sure card
+			
+				
+		
+			
+			
+	
