@@ -8,13 +8,13 @@ Models
  ToDo		ManyToOne(user)
 	id		Long
 	userId		Long
-	name		String
+	title		String
 	description	String
 	createdAt	DateTime
 	completed	Boolean 
 	
- SubDo		ManyToOne(toDo)
-	id		Long
+ SubTasks		ManyToOne(toDo)
+	id			Long
 	toDoId		Long
 	name		String
 	description	String
@@ -25,7 +25,7 @@ CRUD
 	user	     findUserByUserName(string userName)
 	bool	     LogInUser(int username, String password)
 	List<toDo>   findToDoByUserId(int id)
-	List<subDos> findSubDosByToDoId(int id) 
+	List<subTasks> findSubTasksByToDoId(int id) 
 
 ---------------------------------------------------------------------------------------------------
 API
@@ -45,17 +45,17 @@ API
 		ToDo       createToDo(ToDo)
 		ToDo       editToDo(ToDo)
 		void       deleteToDo(ToDo)
-	subDos
-		list<SubDo> findSubDos(ToDo)
-		SubDo       createSubDo(SubDo)
-		SubDo       editSubDo(SubDo)
-		void        deleteSubDo(SubDo)
+	subTasks
+		list<SubTasks> findSubTasks(ToDo)
+		SubTask        createSubTask(SubTask)
+		SubTask        editSubTask(SubTask)
+		void           deleteSubTask(SubTask)
 ---------------------------------------------------------------------------------------------------
 
  controller
 
 	findUser(username)		get  /api/users/{userId}
-	login(user)			get  /api/auth/login
+	login(user)			    get  /api/auth/login
 	createUser(user)		put  /api/user
 
 	findAllToDos(user)		get  /api/toDo
@@ -63,10 +63,10 @@ API
 	updateToDo(toDo)		Put /api/toDo
 	deleteToDo(toDo)		del /api/toDo
 
-	findAllSubDos(subDo)		get  /api/subDo
-	createSubDos(subDo)		post /api/subDo
-	updateSubDos(subDo)		Put  /api/subDo
-	deleteToDo(subDo)		del  /api/toDo
+	findAllSubTasks(subTask)		get  /api/subTask
+	createSubTasks(subTask)				post /api/subDo
+	updateSubTasks(subTask)		Put  /api/subTask
+	deleteToTask(subTask)		del  /api/toDo
 
 ----------------------------------------------------------------------------------------------------
 
