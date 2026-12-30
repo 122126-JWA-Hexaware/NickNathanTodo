@@ -71,25 +71,114 @@ API
 ----------------------------------------------------------------------------------------------------
 
 REST API (some ideas)
-Auth
-create user: POST /api/users/register
-login: POST /api/users/login
-logout: POST /api/users/logout
+Authentication
+creating user (POST /api/users/register)
+- process request: must have non-empty username, password, else 400
+- check if user exists: yes? 400, no? continue
+- create user
+- 201
+
+logging in (POST /api/users/login)
+- process request: must have non-empty username, password, else 400
+- check if user exists: no? 404, yes? continue
+- create token
+- 200
+
+logging out
+- simple: delete token from frontend, keeps server stateless
+- more complicated: access token + refresh token, more secure
 
 Todos
-get all todos: GET /api/todos
-create todo: POST /api/todos
-get specific todo: GET /api/todos/{id}
-update todo (replace): PUT /api/todos/{id}
-update todo (mark active/completed): PATCH /api/todos/{id}
-delete todo: DELETE /api/todos/{id}
+getting todos (GET /api/todos)
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if user has todos: no? 404, yes? continue
+- retrieve todo list w/subtasks
+- 200
 
-Subtodos
-get all subtodos: GET /api/todos/{id}/subtodos
-create subtodo: POST /api/todos/{id}/subtodos/{sid}
-get specific subtodo: GET /api/todos/{id}/subtodos/{sid}
-update subtodo: PUT /api/todos/{id}/subtodos/{sid}
-delete subtodo: DELETE /api/todos/{id}/subtodos/{sid}
+creating todo (POST /api/todos)
+- process request: must have non-empty title, description, else 400
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if exists: yes? 400, no? continue
+- create new todo: id (auto), userid, title, description, createdAt (now), completed (false)
+- 201
+
+getting one todo (GET /api/todos/{todoId})
+- process request: must have non-empty title, description, else 400
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if user has this todo: no? 404, yes? continue
+- retrieve todo with subtasks
+- 200
+
+editing todo (PUT /api/todos/{todoId})
+- process request: must have non-empty title, description, else 400
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if exists: no? 404, yes? continue
+- update todo
+- 200
+
+deleting todo (DELETE /api/todos/{todoId})
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if exists: no? 404, yes? continue
+- delete todo
+- 204
+
+toggle completion (PATCH /api/todos/{todoId})
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if exists: no? 404, yes? continue
+- update todo
+- 200
+
+Subtasks
+getting subtasks (GET /api/todos/{todoId}/subtasks)
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if todo has subtasks: no? 404, yes? continue
+- retrieve subtask list
+- 200
+
+creating subtask (POST /api/todos/{todoId}/subtask/{subtaskId})
+- process request: must have non-empty title, description, else 400
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if exists: yes? 400, no? continue
+- create new subtask: id (auto), userid, title, description, createdAt (now), completed (false)
+- 201
+
+getting one subtask (GET /api/todos/{todoId}/subtasks/{subtaskId})
+- process request: must have non-empty title, description, else 400
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if this subtask exists: no? 404, yes? continue
+- retrieve subtask
+- 200
+
+editing subtask (PUT /api/todos/{todoId}/subtasks/{subtaskId})
+- process request: must have non-empty title, description, else 400
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if exists: no? 404, yes? continue
+- update subtask
+- 200
+
+deleting subtask (DELETE /api/todos/{todoId}/subtasks/{subtaskId})
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if exists: no? 404, yes? continue
+- delete subtask
+- 204
+
+toggle completion (PATCH /api/todos/{todoId}/subtasks/{subtaskId})
+- check if authorized: no? 401, yes? continue
+- check if correct user: no? 403, yes? continue
+- check if exists: no? 404, yes? continue
+- update subtask
+- 200
 
 
 ----------------------------------------------------------------------------------------------------
