@@ -186,13 +186,27 @@ toggle completion (PATCH /api/todos/{todoId}/subtasks/{subtaskId})
 DTOs/utility/cors
 	DTOs
 		LoginResponse
+			String token
+			String username
 		LoginRequest
+			String username
+			String password
 
 		createToDo
+			String title
+			String description
 		getToDo
+			String title
+			String description
+			boolean completed
 	
 		createSubDo
+			String title
+			String description
 		getSubDo
+			String title
+			String description
+			boolean completed
 	
 	CorsConfig
 		origins
