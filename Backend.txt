@@ -125,6 +125,7 @@ deleting todo (DELETE /api/todos/{todoId})
 - check if correct user: no? 403, yes? continue
 - check if exists: no? 404, yes? continue
 - delete todo
+- deletes all subTasks for todo
 - 204
 
 toggle completion (PATCH /api/todos/{todoId})
