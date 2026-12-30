@@ -1,4 +1,25 @@
-CRUD & API
+BACKEND
+
+Models
+ User
+	id		Long
+	username	String
+	password	String
+ ToDo		ManyToOne(user)
+	id		Long
+	userId		Long
+	name		String
+	description	String
+	createdAt	DateTime
+	completed	Boolean 
+	
+ SubDo		ManyToOne(toDo)
+	id		Long
+	toDoId		Long
+	name		String
+	description	String
+	completed	Boolean
+
 
 CRUD
 	user	     findUserByUserName(string userName)
