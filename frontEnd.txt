@@ -1,13 +1,6 @@
 frontEnd
 
 html pages
-	login
-		components
-			login card
-
-	viewTasks
-	taskDetails
-html pages
 
 	login page
 		login card
