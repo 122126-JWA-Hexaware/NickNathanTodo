@@ -90,3 +90,26 @@ create subtodo: POST /api/todos/{id}/subtodos/{sid}
 get specific subtodo: GET /api/todos/{id}/subtodos/{sid}
 update subtodo: PUT /api/todos/{id}/subtodos/{sid}
 delete subtodo: DELETE /api/todos/{id}/subtodos/{sid}
+
+
+----------------------------------------------------------------------------------------------------
+
+DTOs/utility/cors
+	DTOs
+		LoginResponse
+		LoginRequest
+
+		createToDo
+		getToDo
+	
+		createSubDo
+		getSubDo
+	
+	CorsConfig
+		origins
+		allowedMethods
+		allowedHeaders
+	authFilter
+		shouldNotFilter
+		doFilterInternal
+	
