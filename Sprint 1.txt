@@ -1,6 +1,6 @@
 sprint 1
 
-	user
+	user -nathan
 		frontEnd
 			Login page
 				html
@@ -20,7 +20,7 @@ sprint 1
 			cors
 			jwt
 
-	toDo
+	toDo	- Nick
 		frontEnd
 			toDo management page
 				html
