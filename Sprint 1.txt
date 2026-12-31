@@ -36,3 +36,4 @@ sprint 1
 
 optional
 	creating SubTask model on backEnd and frontEnd
+	create database
