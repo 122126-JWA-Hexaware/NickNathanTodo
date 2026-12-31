@@ -1,0 +1,23 @@
+erDiagram
+  direction LR
+  USER ||--o{ TODO : creates
+  TODO ||--o{ SUBTASK : contains
+  USER {
+    bigint id PK
+    varchar(30) name "UNIQUE NOT NULL"
+    varchar(30) password "NOT NULL"
+  }
+  TODO {
+    bigint id PK
+    bigint userId FK
+    varchar(50) title "NOT NULL"
+    varchar(100) description
+    date createdAt "NOT NULL"
+    bool completed "NOT NULL"
+  }
+  SUBTASK {
+    bigint id PK
+    bigint todoId FK
+    varchar(50) title "NOT NULL"
+    bool completed "NOT NULL"
+  }
