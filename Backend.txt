@@ -91,7 +91,6 @@ logging out
 Todos
 getting todos (GET /api/todos)
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
 - check if user has todos: no? 404, yes? continue
 - retrieve todo list w/subtasks
 - 200
@@ -99,46 +98,39 @@ getting todos (GET /api/todos)
 creating todo (POST /api/todos)
 - process request: must have non-empty title, description, else 400
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if exists: yes? 400, no? continue
-- create new todo: id (auto), userid, title, description, createdAt (now), completed (false)
+- create new todo: id (auto), userId (given), title, description, createdAt (now), completed (false)
 - 201
 
 getting one todo (GET /api/todos/{todoId})
-- process request: must have non-empty title, description, else 400
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if user has this todo: no? 404, yes? continue
+- check if todo exists for user: no? 404, yes? continue
 - retrieve todo with subtasks
 - 200
 
 editing todo (PUT /api/todos/{todoId})
 - process request: must have non-empty title, description, else 400
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if exists: no? 404, yes? continue
+- check if exists for user: no? 404, yes? continue
 - update todo
 - 200
 
 deleting todo (DELETE /api/todos/{todoId})
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if exists: no? 404, yes? continue
+- check if exists for user: no? 404, yes? continue
 - delete todo
 - deletes all subTasks for todo
 - 204
 
 toggle completion (PATCH /api/todos/{todoId})
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if exists: no? 404, yes? continue
+- check if exists for user: no? 404, yes? continue
 - update todo
 - 200
 
 Subtasks
 getting subtasks (GET /api/todos/{todoId}/subtasks)
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
+- check if todo exists for user: no? 404, yes? continue
 - check if todo has subtasks: no? 404, yes? continue
 - retrieve subtask list
 - 200
@@ -146,38 +138,36 @@ getting subtasks (GET /api/todos/{todoId}/subtasks)
 creating subtask (POST /api/todos/{todoId}/subtask/{subtaskId})
 - process request: must have non-empty title, description, else 400
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if exists: yes? 400, no? continue
-- create new subtask: id (auto), userid, title, description, createdAt (now), completed (false)
+- check if todo exists for user: no? 404, yes? continue
+- create new subtask: id (auto), userid (given), todoId (given), title, description, createdAt (now), completed (false)
 - 201
 
 getting one subtask (GET /api/todos/{todoId}/subtasks/{subtaskId})
-- process request: must have non-empty title, description, else 400
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if this subtask exists: no? 404, yes? continue
+- check if todo exists for user: no? 404, yes? continue
+- check if subtask exists: no? 404, yes? continue
 - retrieve subtask
 - 200
 
 editing subtask (PUT /api/todos/{todoId}/subtasks/{subtaskId})
 - process request: must have non-empty title, description, else 400
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if exists: no? 404, yes? continue
+- check if todo exists for user: no? 404, yes? continue
+- check if subtask exists: no? 404, yes? continue
 - update subtask
 - 200
 
 deleting subtask (DELETE /api/todos/{todoId}/subtasks/{subtaskId})
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if exists: no? 404, yes? continue
+- check if todo exists for user: no? 404, yes? continue
+- check if subtask exists: no? 404, yes? continue
 - delete subtask
 - 204
 
 toggle completion (PATCH /api/todos/{todoId}/subtasks/{subtaskId})
 - check if authorized: no? 401, yes? continue
-- check if correct user: no? 403, yes? continue
-- check if exists: no? 404, yes? continue
+- check if todo exists for user: no? 404, yes? continue
+- check if subtask exists: no? 404, yes? continue
 - update subtask
 - 200
 
