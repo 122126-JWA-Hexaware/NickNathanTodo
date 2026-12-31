@@ -1,0 +1,12 @@
+<form (ngSubmit)="login()">
+  <p>
+    <label for="username">Username</label><br />
+    <input id="username" type="text" name="username" [(ngModel)]="username" /><br />
+  </p>
+  <p>
+    <label for="password">Password</label><br />
+    <input id="password" type="password" name="password" [(ngModel)]="password" /><br />
+  </p>
+  <input type="submit" name="login" value="Login" />
+  <button type="button">Sign up</button>
+</form>
