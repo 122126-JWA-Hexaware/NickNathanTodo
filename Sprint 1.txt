@@ -1,0 +1,38 @@
+sprint 1
+
+	user
+		frontEnd
+			Login page
+				html
+				ts
+				css
+			services
+			interceptor
+			auth-guard
+			model
+				loginResponse
+		backEnd
+			model/controller/repo
+				loginResponse
+				loginRequest
+				user
+			authFilter
+			cors
+			jwt
+
+	toDo
+		frontEnd
+			toDo management page
+				html
+				ts
+				css
+			services
+			model
+				toDo
+			
+		backEnd 
+			model/controller/repo
+				newToDo
+
+optional
+	creating SubTask model on backEnd and frontEnd
