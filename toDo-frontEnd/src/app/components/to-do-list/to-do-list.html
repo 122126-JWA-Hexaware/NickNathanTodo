@@ -1,0 +1,7 @@
+
+@for (toDo of toDos(); track toDo.id){
+    <app-to-do-card [toDo]="toDo" (removed)="remove($event)"/>
+} @empty{
+    <p>No to-dos available.</p>
+}
+
