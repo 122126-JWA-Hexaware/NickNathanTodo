@@ -1,3 +1,5 @@
+<app-to-do-form (added)="add($event)" />
+
 
 @for (toDo of toDos(); track toDo.id){
     <app-to-do-card [toDo]="toDo" (removed)="remove($event)"/>
