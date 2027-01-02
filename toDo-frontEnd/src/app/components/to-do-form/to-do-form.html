@@ -1,5 +1,7 @@
 <form (submit)="addToDo()">
-    <input name="title" placeholder="Title" [(ngModel)]="title" />
-    <input name="description" placeholder="Description" [(ngModel)]="description"/>
+    <label for="title-input"></label>  
+    <input type="text" id="title-input" name="title" placeholder="Title" [(ngModel)]="title" />
+    <label for="description-input"></label>  
+    <textarea id="description-input" rows="4" cols="50" name="description" placeholder="Description" [(ngModel)]="description"></textarea>
     <button type="submit">Add To-Do</button>
 </form>
